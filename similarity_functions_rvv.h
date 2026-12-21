@@ -44,9 +44,9 @@ float cosine_similarity_f_rvv(
         A = __riscv_vle32_v_f32m8(&searched_array[i], vector_length);
         B = __riscv_vle32_v_f32m8(&column_array[i], vector_length);
 
-        mmdividerA   = __riscv_vfmacc_vv_f32m8(mmdividerA, A, A, vector_length);
-        mmdividerB   = __riscv_vfmacc_vv_f32m8(mmdividerB, B, B, vector_length);
-        mmsimilarity = __riscv_vfmacc_vv_f32m8(mmsimilarity, A, B, vector_length);
+        mmdividerA   = __riscv_vfmacc_vv_f32m8_tu(mmdividerA, A, A, vector_length);
+        mmdividerB   = __riscv_vfmacc_vv_f32m8_tu(mmdividerB, B, B, vector_length);
+        mmsimilarity = __riscv_vfmacc_vv_f32m8_tu(mmsimilarity, A, B, vector_length);
         i += vector_length;
     }// endfor vector_length
 
@@ -109,9 +109,9 @@ double cosine_similarity_d_rvv(
         A = __riscv_vle64_v_f64m8(&searched_array[i], vector_length);
         B = __riscv_vle64_v_f64m8(&column_array[i], vector_length);
 
-        mmdividerA   = __riscv_vfmacc_vv_f64m8(mmdividerA, A, A, vector_length);
-        mmdividerB   = __riscv_vfmacc_vv_f64m8(mmdividerB, B, B, vector_length);
-        mmsimilarity = __riscv_vfmacc_vv_f64m8(mmsimilarity, A, B, vector_length);
+        mmdividerA   = __riscv_vfmacc_vv_f64m8_tu(mmdividerA, A, A, vector_length);
+        mmdividerB   = __riscv_vfmacc_vv_f64m8_tu(mmdividerB, B, B, vector_length);
+        mmsimilarity = __riscv_vfmacc_vv_f64m8_tu(mmsimilarity, A, B, vector_length);
         i += vector_length;
     }// endfor vector_length
 
@@ -165,7 +165,7 @@ float euclidean_distance_similarity_f_rvv( const float* searched_array
 
         AB = __riscv_vfsub_vv_f32m8(A, B, vector_length);
 
-        sumAB = __riscv_vfmacc_vv_f32m8(sumAB, AB, AB, vector_length);
+        sumAB = __riscv_vfmacc_vv_f32m8_tu(sumAB, AB, AB, vector_length);
         i += vector_length;
     }// endfor vector_length
 
@@ -212,7 +212,7 @@ double euclidean_distance_similarity_d_rvv( const double* searched_array
 
         AB = __riscv_vfsub_vv_f64m8(A, B, vector_length);
 
-        sumAB = __riscv_vfmacc_vv_f64m8(sumAB, AB, AB, vector_length);
+        sumAB = __riscv_vfmacc_vv_f64m8_tu(sumAB, AB, AB, vector_length);
         i += vector_length;
     }// endfor vector_length
 
@@ -258,7 +258,7 @@ float dot_product_similarity_f_rvv( const float* searched_array
 
         A = __riscv_vle32_v_f32m8(&searched_array[i], vector_length);
         B = __riscv_vle32_v_f32m8(&column_array[i], vector_length);
-        sumAB = __riscv_vfmacc_vv_f32m8(sumAB, A, B, vector_length);
+        sumAB = __riscv_vfmacc_vv_f32m8_tu(sumAB, A, B, vector_length);
         i += vector_length;
     }// endfor vector_length
     
@@ -304,7 +304,7 @@ double dot_product_similarity_d_rvv( const double* searched_array
 
         A = __riscv_vle64_v_f64m8(&searched_array[i], vector_length);
         B = __riscv_vle64_v_f64m8(&column_array[i], vector_length);
-        sumAB = __riscv_vfmacc_vv_f64m8(sumAB, A, B, vector_length);
+        sumAB = __riscv_vfmacc_vv_f64m8_tu(sumAB, A, B, vector_length);
         i += vector_length;
     }// endfor vector_length
     
